@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TeamMate+ TMRC Mappings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="tm-header">
+        <div class="brand-row">
+          <button class="hamburger-button" aria-label="Open menu">
+            <span></span>
+          </button>
+          <div class="brand-name">TeamMate</div>
+          <div class="header-tools" aria-label="User tools">
+            <button class="round-tool send" aria-label="Messages"></button>
+            <button class="round-tool bell" aria-label="Notifications">
+              <span>3</span>
+            </button>
+            <button class="expand-tool" aria-label="Open in new window"></button>
+            <span class="user-name">Jennifer Esterheld</span>
+            <button class="help-tool" aria-label="Help">?</button>
+          </div>
+        </div>
+        <nav class="primary-tabs" aria-label="Primary navigation">
+          <a href="#">Dimension</a>
+          <a href="#">Taxonomy</a>
+          <a href="#">Perspectives</a>
+          <a href="#">Settings</a>
+          <a href="#" class="active" aria-current="page">TMRC Mappings</a>
+          <a href="#">Template</a>
+        </nav>
+      </header>
+
+      <aside class="action-rail" aria-label="Page actions">
+        <button class="rail-action save-rail" type="button" aria-label="Save">
+          <span class="save-cloud" aria-hidden="true"></span>
+          <b>Save</b>
+        </button>
+        <button class="rail-action edit-rail" type="button">Edit</button>
+      </aside>
+
+      <main class="tm-page">
+        <section class="object-strip" aria-label="Mapping actions">
+          <label class="object-selector">
+            <span>Select Object Type</span>
+            <select id="objectType">
+              <option>Risk</option>
+              <option>Control</option>
+              <option>Issue</option>
+            </select>
+          </label>
+          <div class="strip-actions">
+            <button class="link-button ai-sync-action" id="aiSync" type="button">
+              Expert AI Sync
+            </button>
+            <button class="link-button" id="saveMappings" type="button">Save</button>
+            <button class="clear-link" id="clearMappings" type="button">
+              <span aria-hidden="true"></span>
+              Clear
+            </button>
+            <button class="collapse-link" type="button" aria-label="Collapse section"></button>
+          </div>
+        </section>
+
+        <section class="intelligence-strip" aria-label="AI context ledger">
+          <div class="ledger-title">
+            <strong>AI Context Ledger</strong>
+            <span>Evidence captured before a mapping is proposed</span>
+          </div>
+          <div class="ledger-card">
+            <b id="contextFieldCount">39</b>
+            <span>Active fields profiled</span>
+          </div>
+          <div class="ledger-card">
+            <b id="contextReferenceCount">0</b>
+            <span>Prior references found</span>
+          </div>
+          <div class="ledger-card">
+            <b id="contextRuleCount">0</b>
+            <span>Validation rules checked</span>
+          </div>
+          <div class="ledger-card">
+            <b id="contextReviewCount">15</b>
+            <span>Human review queue</span>
+          </div>
+        </section>
+
+        <section class="content-grid" aria-label="Field mapping workspace">
+          <div class="main-column">
+            <section class="field-library-grid" aria-label="Field libraries">
+              <article class="tm-panel library-panel" aria-labelledby="sourceTitle">
+                <div class="panel-heading">
+                  <span class="panel-icon" aria-hidden="true"></span>
+                  <h2 id="sourceTitle">TeamMate R&amp;C Fields</h2>
+                  <span class="field-count">(<span id="sourceCount">15</span> fields)</span>
+                </div>
+                <label class="search-box">
+                  <span>Search source fields</span>
+                  <input id="sourceSearch" type="search" placeholder="Filter R&C fields" />
+                </label>
+                <div class="chip-cloud" id="sourceFields" aria-label="Source fields"></div>
+              </article>
+
+              <article class="tm-panel library-panel" aria-labelledby="targetTitle">
+                <div class="panel-heading">
+                  <span class="panel-icon" aria-hidden="true"></span>
+                  <h2 id="targetTitle">TeamMate Audit Fields</h2>
+                  <span class="field-count">(<span id="targetCount">24</span> fields)</span>
+                </div>
+                <label class="search-box">
+                  <span>Search target fields</span>
+                  <input id="targetSearch" type="search" placeholder="Filter audit fields" />
+                </label>
+                <div class="chip-cloud" id="targetFields" aria-label="Target fields"></div>
+              </article>
+            </section>
+
+            <section class="tm-panel mapping-panel" aria-labelledby="mappingTitle">
+              <div class="panel-heading mapping-heading">
+                <span class="panel-icon" aria-hidden="true"></span>
+                <h2 id="mappingTitle">Field Mappings</h2>
+                <span class="field-count">(<span id="mappedCount">0</span> mappings)</span>
+                <span class="ai-run-state" id="aiRunState">Ready</span>
+              </div>
+
+              <div class="mapping-table" role="table" aria-label="Configured field mappings">
+                <div class="mapping-header" role="row">
+                  <span role="columnheader">TeamMate R&amp;C Field</span>
+                  <span role="columnheader">TeamMate Audit Field</span>
+                  <span role="columnheader">Match</span>
+                  <span role="columnheader"></span>
+                </div>
+                <div id="mappingRows" class="mapping-rows"></div>
+                <div class="drop-row" id="dropNewRow">
+                  <span class="add-plus" aria-hidden="true"></span>
+                  Drop a field here to add a new mapping row
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-rail" aria-label="Configurations">
+            <section class="tm-panel config-panel" aria-labelledby="configTitle">
+              <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true"></span>
+                <h2 id="configTitle">Configurations</h2>
+              </div>
+
+              <form class="config-form">
+                <fieldset>
+                  <legend>Target Base URL</legend>
+                  <input type="url" value="https://hackathon2.standardfusion.dev" />
+                </fieldset>
+                <fieldset>
+                  <legend>Target Public Key</legend>
+                  <input type="password" value="0123456789" />
+                </fieldset>
+                <fieldset>
+                  <legend>Target Private Key</legend>
+                  <input type="password" value="0123456789" />
+                </fieldset>
+                <div class="config-actions">
+                  <button class="outline-button" type="button">Test Configuration</button>
+                  <span class="test-status">Not Tested</span>
+                </div>
+              </form>
+
+              <section class="ai-review" aria-labelledby="aiTitle">
+                <div class="ai-review-header">
+                  <h3 id="aiTitle">Expert AI Review</h3>
+                  <span id="averageConfidence">--</span>
+                </div>
+                <div class="ai-metrics" aria-label="AI sync metrics">
+                  <div>
+                    <strong id="autoMappedCount">0</strong>
+                    <span>Auto mapped</span>
+                  </div>
+                  <div>
+                    <strong id="manualNeededCount">15</strong>
+                    <span>Need review</span>
+                  </div>
+                </div>
+                <div class="agent-steps" aria-label="AI sync stages">
+                  <span class="active">Context</span>
+                  <span>Reference</span>
+                  <span>Decision</span>
+                </div>
+                <div class="ai-policy">
+                  <div>
+                    <strong>Governance Policy</strong>
+                    <span>Auto-map only at 72%+ confidence. Preserve manual choices.</span>
+                  </div>
+                  <div>
+                    <strong>Learning Mode</strong>
+                    <span>Reviewer accept/reject decisions become future references.</span>
+                  </div>
+                </div>
+                <div id="aiInsights" class="ai-insights-list" aria-live="polite"></div>
+              </section>
+
+              <section class="field-profile" aria-labelledby="profileTitle">
+                <div class="profile-header">
+                  <h3 id="profileTitle">Field Intelligence</h3>
+                  <span id="profileBadge">Selected</span>
+                </div>
+                <div id="selectedFieldProfile" class="profile-body"></div>
+              </section>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <button class="hidden-button" id="resetDemo" type="button">Reset</button>
+      <span class="hidden-count" id="summaryCount">0</span>
+      <div class="hidden-list" id="configuredList" aria-hidden="true"></div>
+      <span class="hidden-count" id="mappingTotal">15</span>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
